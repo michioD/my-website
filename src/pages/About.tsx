@@ -35,7 +35,7 @@ export default function About() {
               <div className="space-y-3">
                 <div>
                   <p className="font-semibold text-[var(--text-heading)]">KTH Royal Institute of Technology</p>
-                  <p className="text-sm text-[var(--text-muted)]">M.Sc. Computer Science</p>
+                  <p className="text-sm text-[var(--text-muted)]">M.Sc. Applied and Computational Mathematics</p>
                 </div>
                 <div>
                   <p className="font-semibold text-[var(--text-heading)]">KTH Royal Institute of Technology</p>

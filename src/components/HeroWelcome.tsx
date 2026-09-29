@@ -243,7 +243,7 @@ export const HeroWelcome: React.FC = () => {
     const vx = Math.cos(angleRad) * speed;
     const vy = Math.sin(angleRad) * speed;
     const vRot = (Math.random() - 0.5) * (speed * 0.9); // spin proportional to launch speed
-    const size = 48 + Math.random() * 32;
+    const size = 110 + Math.random() * 65; // increased cat size (110px - 175px)
 
     const newCat: FullscreenPhysicsCat = {
       id,
