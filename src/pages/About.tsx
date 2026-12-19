@@ -15,7 +15,7 @@ export default function About() {
           <div className="md:col-span-2 space-y-6">
             <div className="text-[var(--text-muted)] space-y-4 leading-relaxed text-lg">
               <p>
-                I am currently pursuing my Master's degree in Engineering Mathematics at KTH. My academic interests lie at the intersection of applied mathematics, computer science, and physics.
+                I study Engineering Mathematics at KTH and am currently pursuing master's studies in Applied and Computational Mathematics, specializing in Optimization and Systems Theory. My academic interests lie at the intersection of applied mathematics, computer science, and physics.
               </p>
               <p>
                 When I'm not studying, I enjoy working on side projects that challenge my understanding of algorithms and system design.
@@ -35,11 +35,9 @@ export default function About() {
               <div className="space-y-3">
                 <div>
                   <p className="font-semibold text-[var(--text-heading)]">KTH Royal Institute of Technology</p>
-                  <p className="text-sm text-[var(--text-muted)]">M.Sc. Computer Science</p>
-                </div>
-                <div>
-                  <p className="font-semibold text-[var(--text-heading)]">KTH Royal Institute of Technology</p>
-                  <p className="text-sm text-[var(--text-muted)]">B.Sc. Engineering Mathematics</p>
+                  <p className="text-sm text-[var(--text-muted)]">Engineering Mathematics (Civilingenjör)</p>
+                  <p className="text-sm text-[var(--text-muted)]">Master's studies: Applied and Computational Mathematics</p>
+                  <p className="text-sm text-[var(--text-muted)]">Optimization and Systems Theory track</p>
                 </div>
               </div>
             </div>
