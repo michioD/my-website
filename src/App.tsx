@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import Home from './pages/Home';
@@ -29,7 +29,7 @@ function ThemeToggleButton() {
     <button
       onClick={toggleTheme}
       aria-label="Toggle theme"
-      className="p-2 rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:border-[var(--border-hover)] transition-all flex items-center justify-center cursor-pointer shadow-sm"
+      className="theme p-2 cursor-pointer"
     >
       {theme === 'dark' ? (
         <Sun size={17} className="text-amber-400" />
@@ -59,35 +59,20 @@ function Layout({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen font-sans">
-      {/* Visitor Stats Floating Widget */}
-      <div className="fixed top-4 left-4 z-[60] scale-75 origin-top-left opacity-70 hover:opacity-100 transition-all hover:scale-90 pointer-events-auto">
-        <VisitorStats />
-      </div>
-
       {/* Navigation */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled ? 'bg-[var(--nav-bg)] backdrop-blur-md py-3 border-b border-[var(--border-color)]' : 'bg-transparent py-6'}`}>
-        <div className="max-w-5xl mx-auto px-6 flex items-center justify-between">
-          <Link to="/" className="text-lg font-bold tracking-tight text-[var(--text-heading)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 flex items-center justify-between">
+          <Link to="/" className="brand flex items-center gap-3">
+            <img src="/computer.svg" alt="" width="36" height="36" />
             Lucas Frykman
           </Link>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center space-x-6">
+          <div className="links hidden md:flex items-center gap-6 lg:gap-9">
             {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                className="text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors"
-              >
-                {link.name}
-              </Link>
+              <NavLink key={link.name} to={link.href}>{link.name}</NavLink>
             ))}
-            <a
-              href="mailto:lfrykman@kth.se"
-              className="text-sm font-semibold text-blue-500 hover:text-blue-400 transition-colors"
-            >
-              Contact
-            </a>
+            <a href="mailto:lfrykman@kth.se">Contact</a>
             <ThemeToggleButton />
           </div>
 
@@ -97,7 +82,7 @@ function Layout({ children }: { children: React.ReactNode }) {
             <button
               className="p-2 text-[var(--text-heading)]"
               onClick={() => setIsMenuOpen(!isMenuOpen)}
-              aria-label="Toggle menu"
+              aria-label="Toggle menu" aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
             </button>
@@ -137,16 +122,17 @@ function Layout({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      <main className="max-w-5xl mx-auto px-6 min-h-[calc(100-24rem)]">
+      <main className="max-w-6xl mx-auto px-4 sm:px-8 min-h-[calc(100-24rem)]">
         {children}
       </main>
 
       {/* Footer */}
-      <footer className="mt-24 py-12 border-t border-[var(--border-color)]">
-        <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <footer className="mt-12 py-8 border-t border-[var(--border-color)]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
           <p className="text-sm text-[var(--text-muted)]">
-            © {new Date().getFullYear()} Lucas Frykman. Built with React & Tailwind.
+            © {new Date().getFullYear()} Lucas Frykman
           </p>
+          <VisitorStats />
           <div className="flex items-center space-x-6">
             <a href="https://github.com/michioD" className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-heading)] uppercase tracking-widest transition-colors">GitHub</a>
             <a href="https://www.linkedin.com/in/lucas-frykman-ab289518a/" className="text-xs font-semibold text-[var(--text-muted)] hover:text-[var(--text-heading)] uppercase tracking-widest transition-colors">LinkedIn</a>

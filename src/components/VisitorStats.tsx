@@ -43,18 +43,19 @@ export function VisitorStats() {
 
   return (
     <div className="bg-[var(--card-bg)] backdrop-blur-md rounded-lg p-3 border border-[var(--border-color)] shadow-sm">
-      <div 
-        className="flex items-center justify-between text-[var(--text-heading)] font-semibold cursor-pointer select-none"
+      <button
+        aria-expanded={isExpanded}
+        className="w-full flex items-center justify-between gap-3 text-[var(--text-heading)] font-semibold cursor-pointer select-none"
         onClick={() => setIsExpanded(!isExpanded)}
       >
-        <div className="flex items-center space-x-2">
+        <span className="flex items-center space-x-2">
           <Globe size={14} className="text-blue-500" />
           <span className="text-xs">Recent Visitors</span>
-        </div>
-        <div className="text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors">
+        </span>
+        <span className="text-[var(--text-muted)] hover:text-[var(--text-heading)] transition-colors">
           {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-        </div>
-      </div>
+        </span>
+      </button>
       <AnimatePresence>
         {isExpanded && (
           <motion.div
