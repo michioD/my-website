@@ -8,6 +8,7 @@ export interface Project {
   link: string;
   githubLink?: string;
   image: string;
+  imageClassName?: string;
 }
 
 export interface BlogPost {
@@ -29,7 +30,8 @@ export const PROJECTS: Project[] = [
     tags: ['C++', 'Embedded Systems', 'IoT'],
     link: '/projects/led-matrix',
     githubLink: 'https://github.com/michioD/led-matrix-esp32',
-    image: '/images/matrix.webp',
+    image: '/images/ledmatrix.png',
+    imageClassName: 'object-cover object-[center_80%]'
   },
 
   {
@@ -39,7 +41,8 @@ export const PROJECTS: Project[] = [
     tags: ['Python', 'FastAPI', 'MLOps', 'Data Engineering'],
     link: '/sl-metro',
     githubLink: 'https://github.com/michioD/sl-metro-predict',
-    image: '/images/metro.webp',
+    image: '/images/waiting.png',
+    imageClassName: 'object-cover object-[center_1%]'
   },
 
   // {

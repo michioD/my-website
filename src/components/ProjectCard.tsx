@@ -12,7 +12,7 @@ export function ProjectCard({ project }: { project: Project }) {
           {project.title}
           <ArrowUpRight className="ml-auto shrink-0" size={20} />
         </h3>
-        <img src={project.image} alt="" className="inset-panel w-full aspect-[2/1] object-cover" />
+        <img src={project.image} alt="" className={`inset-panel w-full aspect-video ${project.imageClassName || 'object-cover'}`} />
       </Link>
       <p className="p-4 text-sm leading-relaxed">{project.description}</p>
       <div className="flex items-center justify-between gap-3 px-4 pb-3 mt-auto">
