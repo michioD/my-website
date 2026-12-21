@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 
 interface FullscreenPhysicsCat {
   id: number;
@@ -31,7 +32,9 @@ const REAL_CAT_IMAGES = [
 
 export const HeroWelcome: React.FC = () => {
   const [cats, setCats] = useState<FullscreenPhysicsCat[]>([]);
-  const nextId = useRef(0);
+  const muzzle = useRef<HTMLSpanElement>(null);
+  const reduceMotion = useReducedMotion();
+  const [shots, setShots] = useState(0);
   const catsRef = useRef<FullscreenPhysicsCat[]>([]);
   catsRef.current = cats;
 
@@ -137,12 +140,11 @@ export const HeroWelcome: React.FC = () => {
     return () => cancelAnimationFrame(animFrame);
   }, []);
 
-  const shootCat = (event: React.MouseEvent<HTMLButtonElement>) => {
-    const id = ++nextId.current;
+  const shootCat = () => {
+    const id = shots + 1;
+    setShots(id);
     const imageSrc = REAL_CAT_IMAGES[Math.floor(Math.random() * REAL_CAT_IMAGES.length)];
-    const bounds = event.currentTarget.getBoundingClientRect();
-    const startX = bounds.left + bounds.width * 0.8;
-    const startY = bounds.top + bounds.height * 0.7;
+    const { x, y } = muzzle.current!.getBoundingClientRect();
 
     // Randomized launch power profiles (ranging from soft pop ~300px/s to hypersonic blast ~1800px/s)
     const speed = Math.random() < 0.25
@@ -163,8 +165,8 @@ export const HeroWelcome: React.FC = () => {
     const newCat: FullscreenPhysicsCat = {
       id,
       imageSrc,
-      x: startX,
-      y: startY,
+      x,
+      y,
       vx,
       vy,
       rotation: (Math.random() - 0.5) * 60,
@@ -181,8 +183,41 @@ export const HeroWelcome: React.FC = () => {
 
   return (
     <>
-      <button className="scene" onClick={shootCat} title="Launch a bouncing cat" aria-label="Launch a bouncing cat">
-        <img src="/images/desktop.webp" alt="" />
+      <button className="scene" onClick={shootCat}>
+        <span className="relative block w-full">
+          <motion.img
+            src="/images/goobers_cutout.png"
+            alt=""
+            width="2000"
+            height="1126"
+            draggable={false}
+            animate={reduceMotion ? {} : { x: [0, -14, 0], rotate: [0, -2, 0] }}
+            transition={{ duration: 0.25, delay: shots ? 0 : 0.4 }}
+            key={shots}
+          />
+          <span ref={muzzle} className="absolute left-[87%] top-[39%]" aria-hidden="true">
+            {!reduceMotion && (
+              <motion.span
+                key={shots}
+                className="absolute -translate-x-1/2 -translate-y-1/2 text-5xl"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: [0, 1, 0], scale: [0.2, 1.5, 2] }}
+                transition={{ duration: 0.25, delay: shots ? 0 : 0.4 }}
+              >💥</motion.span>
+            )}
+          </span>
+          {!reduceMotion && !shots && (
+            <motion.span
+              aria-hidden="true"
+              className="absolute -translate-x-1/2 whitespace-nowrap font-display text-3xl lg:text-4xl text-amber-300"
+              initial={{ opacity: 0 }}
+              animate={{ left: ['87%', '55%', '25%'], top: ['39%', '4%', '15%'], scale: [0.2, 1, 1], rotate: [-30, 0, 10], opacity: [0, 1, 0] }}
+              transition={{ delay: 0.4, duration: 0.9 }}
+            >🚀 Welcome :)</motion.span>
+          )}
+        </span>
+        <span className="bevel contact">Click cannon to shoot cats 🐱</span>
+        {cats.length > 0 && <span className="absolute top-2 right-3 text-xs text-amber-200">{cats.length} 🐱 bouncing</span>}
       </button>
       {/* Fullscreen Fixed Physics Layer for Bouncing Cats across the whole page */}
       <div className="fixed inset-0 pointer-events-none z-[100] overflow-hidden">
